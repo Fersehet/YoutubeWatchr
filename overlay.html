@@ -607,9 +607,9 @@
   body.wow #glow, body.wow #label::before { display: none; }
   body.wow #card { border-radius: 18px; padding: 18px 20px 18px 16px; gap: 20px; background: rgba(20,22,28,.94);
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
-  /* WowWatchr's glow (380x220 on a 640x270 card), scaled to this lower card so it covers the same share */
+  /* WowWatchr's glow (380x220 on a 640x270 card), scaled to this ~560x200 card so it covers the same share */
   body.wow #card::before { content: ''; position: absolute; inset: 0; background: var(--accent); opacity: .14; pointer-events: none;
-    -webkit-mask-image: radial-gradient(330px 130px at 100% 0%, #000, transparent 70%); mask-image: radial-gradient(330px 130px at 100% 0%, #000, transparent 70%); }
+    -webkit-mask-image: radial-gradient(330px 160px at 100% 0%, #000, transparent 70%); mask-image: radial-gradient(330px 160px at 100% 0%, #000, transparent 70%); }
   body.wow #card::after { content: ''; position: absolute; top: 0; left: 24px; width: 64px; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
   body.wow #art-wrap { width: 122px; height: 122px; border-radius: 50%; box-shadow: 0 0 0 3px var(--accent); background: #3a3e48; margin: 3px; }
   body.wow #label { font-size: 12px; font-weight: 400; letter-spacing: .04em; text-transform: none; color: #b1b7c3; }
@@ -618,6 +618,29 @@
   body.wow #progress { font-size: 14px; color: #d3d7df; gap: 12px; }
   body.wow #bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); }
   body.wow #bar #fill { border-radius: 4px; background: var(--accent); }
+  /* Big card in the layout of WowWatchr's "Classic" overlay: round cover with a thick ring like the
+     character avatar, label, name and artist next to it, a thin divider, then the bars and the
+     progress row. */
+  body.wow:not(.compact) #card { display: grid; width: var(--bw, 560px); box-sizing: border-box; padding: 20px 24px;
+    grid-template-columns: 78px minmax(0, 1fr); gap: 0 16px;
+    grid-template-areas: "art label" "art title" "art artist" "eq eq" "prog prog"; }
+  body.wow:not(.compact).no-cover #card { grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "label" "title" "artist" "eq" "prog"; }
+  body.wow:not(.compact) #info { display: contents; }
+  body.wow:not(.compact) #art-wrap { grid-area: art; width: 72px; height: 72px; margin: 3px; }
+  body.wow:not(.compact) #label { grid-area: label; align-self: end; margin: 0 0 2px; }
+  body.wow:not(.compact) #title { grid-area: title; font-size: 22px; margin: 0; }
+  body.wow:not(.compact) #artist { grid-area: artist; align-self: start; font-size: 14px; margin: 3px 0 0; }
+  body.wow:not(.compact) #eq { grid-area: eq; flex: none; height: 28px; margin-top: 14px; padding-top: 12px; box-sizing: content-box;
+    border-top: 1px solid rgba(255,255,255,.1); }
+  body.wow:not(.compact) #progress { grid-area: prog; margin-top: 8px; }
+  body.wow:not(.compact).no-eq #progress { margin-top: 18px; }
+  /* without the label the title takes its row too, so the text stays centred on the cover */
+  body.wow:not(.compact).no-label #card { grid-template-areas: "art title" "art artist" "eq eq" "prog prog"; }
+  body.wow:not(.compact).no-label.no-cover #card { grid-template-areas: "title" "artist" "eq" "prog"; }
+  body.wow:not(.compact).no-label #title { align-self: end; }
+  /* without the card the divider would float on the stream */
+  body.wow.no-card:not(.compact) #eq { border-top-color: transparent; }
   /* compact: a slim bar like WowWatchr's. Thick accent ring with a dim rest, white title like the other compacts, small corner glow */
   body.compact.wow { --cfs: 18px; }
   body.compact.wow #card { border-radius: 999px; padding: 8px 26px 8px 8px; gap: 14px; background: rgba(18,20,26,.74); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
@@ -1085,7 +1108,7 @@ requestAnimationFrame(draw);
 function fitCover() {
   const art = $('art-wrap'), b = document.body.classList;
   art.style.width = art.style.height = '';
-  if (b.contains('compact') || b.contains('vinyl') || b.contains('faceit') || !opt.cover) return;
+  if (b.contains('compact') || b.contains('vinyl') || b.contains('faceit') || b.contains('wow') || !opt.cover) return;
   const cs = getComputedStyle(art);
   const want = $('info').offsetHeight - parseFloat(cs.marginTop) - parseFloat(cs.marginBottom);
   if (want > art.offsetHeight + .5) art.style.width = art.style.height = want + 'px';
