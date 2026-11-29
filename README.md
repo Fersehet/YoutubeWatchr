@@ -100,7 +100,7 @@ You need **[Node.js](https://nodejs.org)** (version 18 or newer).
 
      > Chrome only: open the Tampermonkey extension details (`chrome://extensions`) and turn on **Allow User Scripts**, otherwise the script won't run.
 
-3. **Add it to OBS.** Click **+** under Sources and choose **Browser**. URL: `http://127.0.0.1:8974/`, width `620` (`660` for `rocket`), height `200`. Delete the text in **Custom CSS**.
+3. **Add it to OBS.** Click **+** under Sources and choose **Browser**. URL: `http://127.0.0.1:8974/`, width `620` (`660` for `rocket`), height `200` (`240` for `wow`). Delete the text in **Custom CSS**.
 4. **Play music** as in step 7 above.
 
 ## Customize it

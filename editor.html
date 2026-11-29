@@ -585,7 +585,8 @@ const bigWidth = (s = state) => s.theme === 'faceit' ? 420 : 560;
 function obsSize() {
   // card width + its side padding + the page margin (Rocket League has wider padding for its slanted end)
   const w = state.compact ? state.width + 40 : (state.cardWidth || bigWidth()) + ({ faceit: 40, rocket: 100 }[state.theme] || 60);
-  const h = state.compact ? 90 : 200;
+  // WoW's big card has WowWatchr's taller layout (divider and its own row for the bars)
+  const h = state.compact ? 90 : state.theme === 'wow' ? 240 : 200;
   return [Math.ceil(w * state.scale), Math.ceil(h * state.scale)];
 }
 
