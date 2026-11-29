@@ -607,8 +607,9 @@
   body.wow #glow, body.wow #label::before { display: none; }
   body.wow #card { border-radius: 18px; padding: 18px 20px 18px 16px; gap: 20px; background: rgba(20,22,28,.94);
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  /* WowWatchr's glow (380x220 on a 640x270 card), scaled to this lower card so it covers the same share */
   body.wow #card::before { content: ''; position: absolute; inset: 0; background: var(--accent); opacity: .14; pointer-events: none;
-    -webkit-mask-image: radial-gradient(380px 220px at 100% 0%, #000, transparent 70%); mask-image: radial-gradient(380px 220px at 100% 0%, #000, transparent 70%); }
+    -webkit-mask-image: radial-gradient(330px 130px at 100% 0%, #000, transparent 70%); mask-image: radial-gradient(330px 130px at 100% 0%, #000, transparent 70%); }
   body.wow #card::after { content: ''; position: absolute; top: 0; left: 24px; width: 64px; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
   body.wow #art-wrap { width: 122px; height: 122px; border-radius: 50%; box-shadow: 0 0 0 3px var(--accent); background: #3a3e48; margin: 3px; }
   body.wow #label { font-size: 12px; font-weight: 400; letter-spacing: .04em; text-transform: none; color: #b1b7c3; }
@@ -617,18 +618,18 @@
   body.wow #progress { font-size: 14px; color: #d3d7df; gap: 12px; }
   body.wow #bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); }
   body.wow #bar #fill { border-radius: 4px; background: var(--accent); }
-  /* compact: a slim bar. Thick accent ring with a dim rest, dividers, title in the accent */
+  /* compact: a slim bar like WowWatchr's. Thick accent ring with a dim rest, title in the accent, small corner glow */
   body.compact.wow { --cfs: 18px; }
   body.compact.wow #card { border-radius: 999px; padding: 8px 26px 8px 8px; gap: 14px; background: rgba(18,20,26,.74); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
   body.compact.wow #card::after { display: none; }
-  /* the same golden glow as on the big card, sized for the pill */
-  body.compact.wow #card::before { border-radius: inherit;
-    -webkit-mask-image: radial-gradient(240px 90px at 100% 0%, #000, transparent 72%); mask-image: radial-gradient(240px 90px at 100% 0%, #000, transparent 72%); }
+  /* WowWatchr's corner glow, sized for the pill: inset 1px so it stays off the rim,
+     and centred before the round end so the edges aren't lit */
+  body.compact.wow #card::before { inset: 1px; border-radius: inherit;
+    -webkit-mask-image: radial-gradient(220px 70px at calc(100% - 70px) 0%, #000, transparent 72%); mask-image: radial-gradient(220px 70px at calc(100% - 70px) 0%, #000, transparent 72%); }
   body.compact.wow #art-wrap { width: 44px; height: 44px; margin: 0; box-shadow: none; }
   body.compact.wow:not(.no-progress) #art-wrap { background: conic-gradient(var(--accent) calc(var(--p, 0) * 1%), color-mix(in srgb, var(--accent) 32%, #3a3e48) 0); }
   body.compact.wow:not(.no-progress) #art-wrap img { inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); }
   body.compact.wow #info { gap: 14px; }
-  body.compact.wow #eq { padding-right: 14px; box-sizing: content-box; border-right: 1px solid rgba(255,255,255,.2); }
   body.compact.wow #title { font-weight: 700; color: var(--accent); }
   body.compact.wow #artist { padding-left: 14px; border-left-color: rgba(255,255,255,.2); color: #d3d7df; }
 
@@ -660,11 +661,17 @@
      dressed in Rocket colours; the ring around the cover is the segmented boost meter */
   body.compact.rocket { --cfs: 18px; }
   body.compact.rocket #card { width: var(--cw, 460px); padding: 10px 22px 10px 10px; gap: 12px; clip-path: none; border-radius: 999px;
-    background: linear-gradient(100deg, rgba(8,15,30,.95), rgba(13,24,46,.9)); box-shadow: inset 0 0 0 1px rgba(31,143,255,.35); }
-  body.compact.rocket #card::before, body.compact.rocket #card::after { display: none; }
+    background: linear-gradient(100deg, rgba(8,15,30,.95), rgba(13,24,46,.9)); box-shadow: none; }
+  body.compact.rocket #card::before { display: none; }
+  /* rim in both team colours, blue | orange like the big card's bottom line */
+  body.compact.rocket #card::after { top: 0; height: auto; border-radius: inherit; padding: 1.5px; pointer-events: none;
+    background: linear-gradient(90deg, #1f8fff 0 50%, #ff8a1f 50% 100%); opacity: .7;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
   html body.compact.rocket #title { font-size: 21px; font-family: "Anton", Impact, sans-serif; font-style: italic; text-transform: uppercase; font-weight: 400; letter-spacing: .01em; }
   html body.compact.rocket #artist { color: #9fc6ff; border-left-color: rgba(159,198,255,.3); }
-  body.compact.rocket #eq { width: 84px; height: 28px; }
+  /* the big card's min-height pushed the bars below the middle of the pill */
+  body.compact.rocket #eq { width: 84px; height: 28px; min-height: 0; margin-top: 0; }
   body.rocket #title span { padding-right: .22em; }
   body.compact.rocket #art-wrap { width: 42px; height: 42px; border-radius: 50%; background: none; box-shadow: none; overflow: visible; }
   body.compact.rocket #art-wrap::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 0;
@@ -732,6 +739,7 @@
   body.no-card.compact.wow #card, body.no-card.compact.rocket #card { background: transparent; box-shadow: none; }
   /* the navy ring around the Rocket pill cover only blends in on the pill */
   body.no-card.compact.rocket #art-wrap img { box-shadow: none; }
+  body.no-card.compact.rocket #card::after { display: none; }
   /* the tonearm's dark shadow fell on the stream past the record; shadow=1 keeps it */
   body.no-card:not(.keep-shadow) #tonearm { filter: none; }
   /* Dark text shadows looked like grey smudges (and cut-off boxes) around the text without the card.
