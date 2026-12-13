@@ -964,13 +964,24 @@ function setArt(url) {
   img.src = url;
 }
 
+// YouTube Music pauses for a moment between songs (and Velvetone's crossfade hands the
+// song over with a short stop), which made the card flash "Paused". A pause only shows
+// once it has lasted a bit; playing again shows at once.
+const PAUSE_SHOW_MS = 1200;
+let shownPlaying = null, pauseTimer = 0;
+function showPlaying(p) {
+  clearTimeout(pauseTimer); pauseTimer = 0;
+  shownPlaying = p;
+  card.classList.toggle('paused', !p);
+  $('label').textContent = p ? opt.label : 'Paused';
+}
 function onTrack(t) {
   track = t; trackAt = performance.now();
   setLine(t.title || '', [t.artist, opt.album && t.album].filter(Boolean).join(' · '));
   setArt(t.art);
-  card.classList.toggle('paused', !t.playing);
+  if (t.playing || shownPlaying === null || opt.demo) showPlaying(t.playing);
+  else if (shownPlaying && !pauseTimer) pauseTimer = setTimeout(() => showPlaying(false), PAUSE_SHOW_MS);
   card.classList.add('show');
-  $('label').textContent = t.playing ? opt.label : 'Paused';
 }
 
 function fmt(s) {
@@ -1018,7 +1029,7 @@ function rgbToHsl(r, g, b) {
 // ---- equalizer --------------------------------------------------------------
 const cv = $('eq'), g = cv.getContext('2d');
 let target = new Float32Array(opt.bars), level = new Float32Array(opt.bars), peak = new Float32Array(opt.bars);
-let lastBands = 0;
+let lastBands = 0, hadBands = false;
 // Most songs keep every band at a steady level with small changes on top,
 // which leaves the bars hovering at the same height. Each band is compared
 // with its own average of the last second and that difference is amplified,
@@ -1026,7 +1037,7 @@ let lastBands = 0;
 const bandAvg = new Float32Array(opt.bars).fill(-1);
 
 function onBands(b) {
-  lastBands = performance.now();
+  lastBands = performance.now(); hadBands = true;
   // Resample whatever the userscript sends to our bar count.
   for (let i = 0; i < opt.bars; i++) {
     const a = (i / opt.bars) * b.length, z = ((i + 1) / opt.bars) * b.length;
@@ -1057,8 +1068,12 @@ function draw(now) {
   g.clearRect(0, 0, w, h);
 
   const playing = track && track.playing;
-  if (playing && now - lastBands > 1500) simulate(now / 1000);
-  else if (!playing) target.fill(0);
+  // The fake animation is only for when the audio isn't hooked at all. Once real bars
+  // came in, a gap (song change, crossfade handover, a short stop) lets the bars fall
+  // instead of flashing the fake animation; it only comes back after a long silence.
+  const quiet = now - lastBands;
+  if (shownPlaying && quiet > (hadBands ? 10000 : 1500)) simulate(now / 1000);
+  else if (!shownPlaying || quiet > 1500) target.fill(0);
 
   const styles = getComputedStyle(document.body);
   const grad = g.createLinearGradient(0, h, 0, 0);
