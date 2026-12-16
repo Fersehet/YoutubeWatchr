@@ -144,6 +144,9 @@
   /* Online server: account in the header, address and key in the Connection panel */
   .account { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
   .account b { color: var(--fg); font-weight: 600; }
+  /* Spanish: the header buttons keep one line, the row wraps instead */
+  html[lang="es"] .account { flex-wrap: wrap; }
+  html[lang="es"] .account .btn, html[lang="es"] .account button { white-space: nowrap; }
   .field { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 12px var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; }
   .inline button.small { padding: 6px 9px; font-size: 12px; flex: none; }
   .live { display: inline-flex; align-items: center; gap: 6px; }
@@ -188,7 +191,7 @@
       <div class="bar">
         <label class="check"><input type="checkbox" id="demo" checked> <span data-i18n="demoSongs">Demo songs</span></label>
         <button type="button" id="next" data-i18n="nextSong">Next song</button>
-        <button type="button" id="toggle">Pause</button>
+        <button type="button" id="toggle" data-i18n="pause">Pause</button>
         <span class="spacer"></span>
         <label class="check"><input type="checkbox" id="checker"> <span data-i18n="checker">Checkerboard background</span></label>
       </div>
@@ -458,8 +461,41 @@ const T = {
     confirmNewKey: 'Créer une nouvelle clé d\'extension ? L\'extension n\'envoie plus rien tant que tu n\'as pas saisi la nouvelle.',
     confirmNewUrl: 'Créer une nouvelle URL OBS ? L\'ancienne ne fonctionne plus, il faut coller la nouvelle dans OBS.',
   },
+  es: {
+    langLabel: 'Idioma', loading: 'Cargando…', preview: 'Vista previa del overlay',
+    modeNote: 'Diseña tu overlay y copia la URL en una fuente de navegador de OBS.',
+    modeNoteOnline: 'Diseña tu overlay y añade su URL a OBS una sola vez. Los cambios aparecen solos en OBS.',
+    modeNoteEmbedded: 'Vista previa online con canciones de demo. Descarga YoutubeWatchr y abre editor.html para usarlo con tu propia música.',
+    signedIn: 'Sesión iniciada como', logout: 'Cerrar sesión', website: 'Sitio web',
+    demoSongs: 'Canciones de demo', nextSong: 'Siguiente canción', pause: 'Pausa', play: 'Reproducir', checker: 'Fondo de cuadros',
+    copyUrl: 'Copiar URL', copy: 'Copiar', copied: 'Copiado',
+    sizeLabel: 'Tamaño de la fuente de navegador en OBS:',
+    hintObs: 'Desmarca <b>Archivo local</b>, pega la URL y vacía el CSS personalizado de la fuente.',
+    hintCss: 'Vacía el CSS personalizado de la fuente.',
+    savedHint: 'La URL no cambia: tus cambios se guardan y se ven en OBS al momento.',
+    saved: 'Guardado.', saveFailed: 'No se pudo guardar.',
+    connection: 'Conexión', musicFrom: 'Música desde', musicFromAria: 'De dónde viene la música',
+    srvAddr: 'Dirección del servidor', extKey: 'Clave de la extensión', enterBoth: 'Introduce los dos datos en la extensión de YoutubeWatchr.',
+    waiting: 'Esperando música', musicIn: 'La música está llegando',
+    leaked: '¿Clave o URL de OBS vista en directo?', newKey: 'Nueva clave', newObsUrl: 'Nueva URL de OBS', oldStops: 'La antigua deja de funcionar.',
+    localNote: 'La extensión o el userscript envía la música al servidor de YoutubeWatchr en este ordenador (<code>http://127.0.0.1:8974</code>).',
+    obsPort: 'Puerto de OBS', obsPortAria: 'Puerto del WebSocket de OBS', password: 'Contraseña', obsPwAria: 'Contraseña del WebSocket de OBS', pwPh: 'Vacía si no hay autenticación',
+    obsNote: 'Sin servidor: la extensión envía la música directamente a OBS. Usa el mismo puerto y la misma contraseña que en la extensión. En OBS: Herramientas → Ajustes del servidor WebSocket.',
+    theme: 'Tema', layout: 'Disposición', style: 'Estilo', card: 'Tarjeta', compact: 'Compacto', still: 'Sin animaciones', pillWidth: 'Anchura', size: 'Tamaño',
+    colors: 'Colores', accent: 'Acento', accentAria: 'Origen del color de acento', fromCover: 'De la portada', custom: 'Propio',
+    brandNote: 'Este tema usa sus propios colores, salvo que elijas otros.',
+    mainColor: 'Color principal', secondColor: 'Segundo color', titleColor: 'Color del título', background: 'Fondo', showCard: 'Mostrar tarjeta', shadow: 'Sombra', shadowNoCard: 'Sombra bajo la portada sin la tarjeta', textShadowNoCard: 'Sombra detrás del texto sin la tarjeta',
+    cardColor: 'Color de la tarjeta', cardOpacity: 'Opacidad de la tarjeta', corners: 'Esquinas',
+    text: 'Texto', label: 'Etiqueta', showLabelAria: 'Mostrar etiqueta', labelTextAria: 'Texto de la etiqueta', font: 'Fuente', themeDefault: 'La del tema',
+    show: 'Mostrar', album: 'Álbum', cover: 'Portada',
+    eqProgress: 'Ecualizador y progreso', equalizer: 'Ecualizador', showEqAria: 'Mostrar ecualizador', barsAria: 'Número de barras',
+    progress: 'Progreso', whenPaused: 'En pausa', hideOverlay: 'Ocultar overlay', reset: 'Restablecer este perfil', soon: 'Más adelante: Spotify, Deezer y Apple Music.',
+    profiles: 'Perfiles de overlay', addProfile: '+ Perfil', profileDefault: 'Predeterminado', profileWord: 'Perfil', profileMenu: 'Opciones del perfil', rename: 'Cambiar nombre', duplicate: 'Duplicar', delete: 'Eliminar', profileName: 'Nombre del perfil:', confirmDelete: '¿Eliminar el perfil «{name}»?', deleteOnline: 'Las fuentes de OBS con su URL pasan a mostrar el perfil predeterminado.',
+    confirmNewKey: '¿Crear una clave de extensión nueva? La extensión deja de enviar hasta que introduzcas la nueva.',
+    confirmNewUrl: '¿Crear una URL de OBS nueva? La antigua deja de funcionar, así que tendrás que pegar la nueva en OBS.',
+  },
 };
-const LANGS = ['de', 'en', 'ru', 'fr'];
+const LANGS = ['de', 'en', 'ru', 'fr', 'es'];
 // The language comes from the link (?lang=de), then from the last choice, otherwise English.
 let lang = new URLSearchParams(location.search).get('lang') || '';
 try { if (!LANGS.includes(lang)) lang = localStorage.getItem('yw-lang') || ''; } catch {}
