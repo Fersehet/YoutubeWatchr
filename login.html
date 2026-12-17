@@ -93,6 +93,14 @@ const T = {
     empty: 'Saisis ton nom d\'utilisateur et ton mot de passe.', wrong: 'Nom d\'utilisateur ou mot de passe incorrect.',
     locked: 'Trop de tentatives. Réessaie dans 15 minutes.', failed: 'Échec de la connexion.', offline: 'Le serveur est injoignable.',
   },
+  es: {
+    title: 'Iniciar sesión · YoutubeWatchr', eyebrow: 'Editor de overlay', signIn: 'Iniciar sesión',
+    sub: 'Al iniciar sesión vas directamente al editor de tu overlay de OBS.',
+    user: 'Nombre de usuario', password: 'Contraseña',
+    disabled: 'El inicio de sesión todavía no está configurado en este servidor: pon ADMIN_PASSWORD en el archivo .env y reinícialo.',
+    empty: 'Introduce tu nombre de usuario y tu contraseña.', wrong: 'Nombre de usuario o contraseña incorrectos.',
+    locked: 'Demasiados intentos. Vuelve a probar en 15 minutos.', failed: 'No se pudo iniciar sesión.', offline: 'No se puede conectar con el servidor.',
+  },
 };
 let lang = query.get('lang') || new URLSearchParams(next.split('?')[1] || '').get('lang') || '';
 try { if (!Object.hasOwn(T, lang)) lang = localStorage.getItem('yw-lang') || ''; } catch {}

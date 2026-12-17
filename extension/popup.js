@@ -43,6 +43,16 @@ const T = {
     offlineServer: 'Serveur injoignable. Vérifie l\'adresse.', offlineObs: 'OBS injoignable. OBS est-il ouvert avec le serveur WebSocket activé ?',
     wrongPassword: 'Mot de passe incorrect', wrongKey: 'Clé incorrecte. Copie-la de nouveau depuis l\'éditeur.', noServer: 'Saisis l\'adresse du serveur',
   },
+  es: {
+    sendTo: 'Enviar la música a', server: 'Dirección del servidor', key: 'Clave', keyPh: 'En el editor, en Conexión',
+    serverHint: 'Los dos datos están en el editor de YoutubeWatchr, en Conexión. Para el servidor de este ordenador, usa <b>http://127.0.0.1:8974</b> y deja la clave vacía.',
+    port: 'Puerto del WebSocket de OBS', password: 'Contraseña', passwordPh: 'Vacía si no hay autenticación',
+    obsHint: 'No hace falta servidor. Los dos datos están en OBS, en Herramientas → Ajustes del servidor WebSocket.',
+    saved: 'Los cambios se guardan al momento.', open: 'Abre YouTube Music',
+    connectedServer: 'Conectado al servidor', connectedObs: 'Conectado a OBS',
+    offlineServer: 'No se puede conectar con el servidor. Revisa la dirección.', offlineObs: 'No se puede conectar con OBS. ¿Está abierto con el servidor WebSocket activado?',
+    wrongPassword: 'Contraseña incorrecta', wrongKey: 'Clave incorrecta. Cópiala otra vez desde el editor.', noServer: 'Introduce la dirección del servidor',
+  },
 };
 const lang = navigator.language.slice(0, 2);
 const t = key => (Object.hasOwn(T, lang) ? T[lang] : T.en)[key];
